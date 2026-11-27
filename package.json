@@ -9,7 +9,7 @@
     "pdf": "node scripts/build-pdf.mjs"
   },
   "devDependencies": {
-    "puppeteer-core": "24.43.1",
-    "wrangler": "4.151.1"
+    "puppeteer-core": "25.19.0",
+    "wrangler": "4.169.0"
   }
 }
