@@ -11,5 +11,8 @@
   "devDependencies": {
     "puppeteer-core": "25.19.0",
     "wrangler": "4.169.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }
