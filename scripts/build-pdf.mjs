@@ -1,7 +1,9 @@
 // Prints the CV to daniel-lopez-cv.pdf with the page's own print styles (A4).
-// Usage: node scripts/build-pdf.mjs [url]   (default: the cv-test preview, so deploy:test first)
+// Usage: node scripts/build-pdf.mjs [url]   (default: the working tree, served by a local server for the run)
 // Rebuild it on every content deploy: the footer carries the build month and the Okta duration is computed.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join, normalize, resolve } from 'node:path';
 import puppeteer from 'puppeteer-core';
 
 // Appends an incremental update that redefines the Info dictionary. Chrome writes a classic
@@ -23,7 +25,22 @@ function setInfo(buf, fields) {
   return Buffer.concat([buf, Buffer.from('\n' + info + xref, 'latin1')]);
 }
 
-const url = process.argv[2] || 'https://cv-test.daniel.tools/';
+// Serves the working tree on 127.0.0.1 for the run, so the PDF always matches the files about to be committed.
+function serveTree() {
+  const root = resolve('.');
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.mp4': 'video/mp4' };
+  const server = createServer((req, res) => {
+    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (path.endsWith('/')) path += 'index.html';
+    const file = resolve(join(root, normalize(path)));
+    if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
+    try { const body = readFileSync(file); res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream' }).end(body); }
+    catch { res.writeHead(404).end(); }
+  });
+  return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)));
+}
+const local = process.argv[2] ? null : await serveTree();
+const url = process.argv[2] || `http://127.0.0.1:${local.address().port}/`;
 const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: 'new' });
 const page = await browser.newPage();
@@ -43,6 +60,7 @@ const pdf = Buffer.from(await page.pdf({
   footerTemplate: `<div style="width:100%;padding:0 14mm;font:8px Helvetica,Arial,sans-serif;color:#646b7a;display:flex;justify-content:space-between"><span>Daniel L&oacute;pez - CV - cv.daniel.tools - Updated ${updated}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
 }));
 await browser.close();
+if (local) local.close();
 writeFileSync('daniel-lopez-cv.pdf', setInfo(pdf, {
   ...meta,
   keywords: 'Daniel López, CV, cyber threat intelligence, identity threat research, phishing, AI, MCP, Okta, TweetFeed, phishunt',

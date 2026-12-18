@@ -6,6 +6,6 @@ It is a static single page with no build step: `index.html`, `assets/css/site.cs
 
 Local preview: open `index.html` through any static server, for example `python3 -m http.server`.
 
-Preview deploys go to https://cv-test.daniel.tools (a Cloudflare Worker with static assets only, `wrangler.jsonc`). `npm run deploy:test` builds `dist-test/` with `scripts/build-test.mjs`, which adds `noindex` and the security headers, and then deploys it.
+There is no staging site: changes go straight to production. `npm run pdf` prints the page to `daniel-lopez-cv.pdf` from a local server, and `npm run og` rebuilds the share card `images/og-card.jpg` from the hero line. Run both before a push that changes the content.
 
-There are no analytics and no tracking scripts.
+Page views are counted with Cloudflare Web Analytics, which sets no cookies. Cloudflare adds its script at the edge; the security headers allow only that script. There are no other analytics or tracking scripts.
