@@ -45,7 +45,7 @@ const pdf = Buffer.from(await page.pdf({
 await browser.close();
 writeFileSync('daniel-lopez-cv.pdf', setInfo(pdf, {
   ...meta,
-  keywords: 'Daniel López, CV, cyber threat intelligence, identity threat research, phishing, Okta, TweetFeed, phishunt',
+  keywords: 'Daniel López, CV, cyber threat intelligence, identity threat research, phishing, AI, MCP, Okta, TweetFeed, phishunt',
   creator: 'cv.daniel.tools',
 }));
 console.log('wrote daniel-lopez-cv.pdf');

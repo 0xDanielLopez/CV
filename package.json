@@ -6,7 +6,8 @@
   "scripts": {
     "build:test": "node scripts/build-test.mjs",
     "deploy:test": "node scripts/build-test.mjs && node node_modules/wrangler/bin/wrangler.js deploy",
-    "pdf": "node scripts/build-pdf.mjs"
+    "pdf": "node scripts/build-pdf.mjs",
+    "og": "node scripts/build-og.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "25.19.0",

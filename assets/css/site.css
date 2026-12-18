@@ -345,6 +345,12 @@ strong { font-weight: 600; color: var(--ink); }
 .tool-stat { margin-top: .9rem; font-size: 14px; color: var(--muted); }
 .stat-num { font-size: 1.25rem; font-weight: 800; font-stretch: 118%; color: var(--ink); margin-right: .25rem; font-variant-numeric: tabular-nums; }
 .tool-links { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .8rem; font-size: 14.5px; }
+/* Other sites I built: one line each under the two tool cards */
+.also-label { margin-top: clamp(1.8rem, 3.5vw, 2.6rem); font-size: 13px; color: var(--muted); }
+.also-built { margin-top: .7rem; border-top: 1px solid var(--line); }
+.also-built li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .25rem 1.5rem; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.also-built .link { justify-self: start; font-weight: 600; }
+.also-desc { color: var(--ink-2); }
 
 /* ---------- Research ---------- */
 .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -530,6 +536,7 @@ strong { font-weight: 600; color: var(--ink); }
   body { font-size: 16px; }
   .hero-sub .sep { display: none; }
   .hero-sub .nowrap { display: block; }
+  .also-built li { grid-template-columns: 1fr; }
   .nav-cta { display: none; }
   .nav-menu { margin-left: auto; }
   .facts > div { grid-template-columns: 6.2rem minmax(0, 1fr); gap: .8rem; }
@@ -620,7 +627,9 @@ strong { font-weight: 600; color: var(--ink); }
   .role-desc { margin-top: .6rem; }
   .role-side { padding-top: .7rem; }
   .bullets li + li { margin-top: .35rem; }
-  .tool { padding: .8rem 0; }
+  .tool { padding: .6rem 0; }
+  .tool-stat { margin-top: .6rem; }
+  .tool-links { margin-top: .6rem; }
   .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
   .post-media, .tv { display: none; }
   .post-body { padding: .7rem .8rem; }
@@ -654,7 +663,10 @@ strong { font-weight: 600; color: var(--ink); }
   .section, .certs, .role-main, .role-side { position: relative; }
   .tool, .post { position: static; overflow: visible; }
   .tool::before, .tool-pick::after, .post-title a::after { display: none; }
-  .tool-kind, .tool-desc, .tool-stat, .tool-links, .cert-list .link, .news-src { font-size: 12.5px; }
+  .tool-kind, .tool-desc, .tool-stat, .tool-links, .also-built li, .cert-list .link, .news-src { font-size: 12.5px; }
+  .also-label { margin-top: .5rem; }
+  .also-built { margin-top: .2rem; border-top: 0; }
+  .also-built li { grid-template-columns: 8.5rem minmax(0, 1fr); padding: .2rem 0; border-bottom: 0; break-inside: avoid; }
   .post-title { font-size: 1rem; }
   /* TV3 watch links as plain links */
   .tv-links { gap: .2rem 1.4rem; margin-top: .5rem; }
